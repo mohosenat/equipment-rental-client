@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   Boxes,
+  Truck,
   Menu,
   X,
   Sun,
@@ -62,6 +63,7 @@ function NavbarContent() {
     | undefined;
 
   const isLoggedIn = !!currentSession;
+
   const role = user?.role?.toLowerCase();
 
   const dashboardHref =
@@ -102,13 +104,12 @@ function NavbarContent() {
           onClick={() => setIsMenuOpen(false)}
           className="group flex shrink-0 items-center gap-2.5"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-yellow-400 text-black shadow-sm transition-transform duration-300 group-hover:rotate-[-5deg] group-hover:scale-105">
-            <Boxes size={22} strokeWidth={2.3} />
+          <span className="flex h-10.5 w-10.5 items-center justify-center rounded-xl bg-yellow-400 text-black shadow-sm transition-transform duration-300 group-hover:rotate-[-5deg] group-hover:scale-105">
+            <Boxes size={24} strokeWidth={2} />
           </span>
 
-          <span className="text-[24px] font-black tracking-tight text-foreground">
-            RENT<span className="text-yellow-500">RO</span>
-            <span className="text-yellow-500">.</span>
+          <span className="text-[28px] font-black tracking-tight text-foreground">
+            RENT<span className="text-yellow-400">RO</span>
           </span>
         </Link>
 
@@ -155,7 +156,7 @@ function NavbarContent() {
               <>
                 <Link
                   href={dashboardHref}
-                  className="group inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-base font-semibold text-foreground transition-all hover:bg-muted hover:text-yellow-600 dark:hover:text-yellow-400"
+                  className="group inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-base font-semibold text-foreground transition-all hover:bg-muted hover:text-yellow-500 dark:hover:text-yellow-400"
                 >
                   <LayoutDashboard size={18} />
                   Dashboard

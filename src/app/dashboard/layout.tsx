@@ -87,15 +87,26 @@ function DashboardSidebar({ role }: { role: UserRole }) {
 
   return (
     <div className="flex h-full flex-col bg-card">
-      <div className="flex h-20 items-center px-7">
-        <Link href="/" className="text-3xl font-black tracking-tight">
-          RENT<span className="text-yellow-500">RO</span>
-        </Link>
+      {/* Workspace Header */}
+      <div className="px-5 pb-5 pt-7">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-yellow-400 text-black">
+            <LayoutDashboard size={21} />
+          </div>
+
+          <div className="min-w-0">
+            <h2 className="text-base font-bold tracking-tight">My Workspace</h2>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Manage your rental activities
+            </p>
+          </div>
+        </div>
       </div>
 
       <Separator />
 
-      <div className="px-6 pb-3 pt-7">
+      {/* Workspace Navigation */}
+      <div className="px-6 pb-3 pt-6">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
           Workspace
         </p>
@@ -128,6 +139,7 @@ function DashboardSidebar({ role }: { role: UserRole }) {
 
         <Separator className="!my-5" />
 
+        {/* Account Navigation */}
         <p className="px-4 pb-2 text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
           Account
         </p>
@@ -153,6 +165,7 @@ function DashboardSidebar({ role }: { role: UserRole }) {
         </Link>
       </nav>
 
+      {/* Support Section */}
       <div className="border-t border-border p-5">
         <div className="rounded-2xl bg-muted/70 p-4">
           <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-yellow-400 text-black">
@@ -190,13 +203,6 @@ export default function DashboardLayout({
   const role: UserRole =
     userRole === "owner" || userRole === "admin" ? userRole : "customer";
 
-  const dashboardTitle =
-    role === "owner"
-      ? "Owner Dashboard"
-      : role === "admin"
-        ? "Admin Dashboard"
-        : "Customer Dashboard";
-
   if (isPending) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
@@ -208,83 +214,67 @@ export default function DashboardLayout({
   return (
     <div className="w-full bg-background text-foreground">
       {/* Mobile Header */}
-      <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-border bg-background px-5 lg:hidden">
-        <Link href="/" className="text-2xl font-black tracking-tight">
-          RENT<span className="text-yellow-500">RO</span>
-        </Link>
-
-        <Sheet>
-          <SheetTrigger
-            className="rounded-lg border border-border p-2 transition hover:bg-muted"
-            aria-label="Open dashboard menu"
+      <header className="fixed inset-x-0 top-[76px] z-40 flex h-16 items-center justify-center border-b border-border/70 bg-background/90 px-5 backdrop-blur-xl lg:hidden">
+        <div className="flex items-center justify-center gap-5">
+          {/* Home */}
+          <Link
+            href="/"
+            aria-label="Go to homepage"
+            title="Home"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-border text-muted-foreground transition hover:bg-muted hover:text-foreground"
           >
-            <Menu size={21} />
-          </SheetTrigger>
+            <Home size={19} />
+          </Link>
 
-          <SheetContent
-            side="left"
-            className="w-[280px] border-border bg-card p-0"
+          {/* All Equipment */}
+          <Link
+            href="/equipment"
+            aria-label="Browse all equipment"
+            title="All Equipment"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-border text-muted-foreground transition hover:bg-muted hover:text-foreground"
           >
-            <SheetTitle className="sr-only">Dashboard Navigation</SheetTitle>
+            <Package size={19} />
+          </Link>
 
-            <DashboardSidebar role={role} />
-          </SheetContent>
-        </Sheet>
+          {/* Dashboard Menu */}
+          <Sheet>
+            <SheetTrigger
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-border transition-colors hover:bg-muted"
+              aria-label="Open dashboard menu"
+            >
+              <Menu size={19} />
+            </SheetTrigger>
+
+            <SheetContent
+              side="left"
+              className="w-[280px] border-border bg-card p-0"
+            >
+              <SheetTitle className="sr-only">Dashboard Navigation</SheetTitle>
+              <DashboardSidebar role={role} />
+            </SheetContent>
+          </Sheet>
+        </div>
       </header>
 
       {/* Desktop Dashboard Layout */}
       <div className="hidden lg:grid lg:grid-cols-[270px_minmax(0,1fr)]">
+        {/* Sidebar */}
         <aside className="sticky top-0 h-screen w-[270px] border-r border-border bg-card">
           <DashboardSidebar role={role} />
         </aside>
 
         {/* Main Content */}
-        <div className="min-w-0 w-full">
-          <header className="flex h-20 items-center justify-between border-b border-border bg-background px-8">
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">
-                RENTRO Workspace
-              </p>
-
-              <h1 className="text-lg font-bold">{dashboardTitle}</h1>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-border bg-muted">
-                {user?.image ? (
-                  <img
-                    src={user.image}
-                    alt={user.name || "User"}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <UserRound size={19} />
-                )}
-              </div>
-
-              <div>
-                <p className="text-sm font-bold">
-                  Welcome back{user?.name ? `, ${user.name}` : "!"}
-                </p>
-
-                <p className="text-xs capitalize text-muted-foreground">
-                  {role} account
-                </p>
-              </div>
-            </div>
-          </header>
-
-          {/* Page Content */}
-          <div className="w-full px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
-            <div className="mx-auto w-full max-w-7xl">{children}</div>
+        <main className="min-w-0 w-full">
+          <div className="w-full px-5 py-6 sm:px-6 sm:py-8 lg:px-8">
+            <div className="w-full max-w-[1290px]">{children}</div>
           </div>
-        </div>
+        </main>
       </div>
 
       {/* Mobile Content */}
-      <div className="lg:hidden">
+      <main className="w-full pt-16 lg:hidden">
         <div className="w-full px-5 py-6 sm:px-8 sm:py-8">{children}</div>
-      </div>
+      </main>
     </div>
   );
 }

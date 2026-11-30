@@ -28,7 +28,10 @@ const benefits = [
 
 export default function WhyRentro() {
   return (
-    <section className="bg-background px-5 py-20 sm:px-8 lg:py-24">
+    <section
+      id="why-rentro"
+      className="scroll-mt-24 bg-background px-5 py-20 sm:px-8 lg:py-24"
+    >
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <div>

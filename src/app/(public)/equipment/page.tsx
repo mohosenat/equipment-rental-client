@@ -92,7 +92,36 @@ export default function EquipmentPage() {
   const [retryCount, setRetryCount] = useState(0);
 
   // Favorites (temporary frontend state)
+  const [favoriteLoading, setFavoriteLoading] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    const loadFavorites = async () => {
+      try {
+        const headers = await getAuthHeaders();
+
+        const response = await fetch(`${API_URL}/favorites`, {
+          headers,
+          cache: "no-store",
+        });
+
+        if (!response.ok) return;
+
+        const result = await response.json();
+        const favorites = result.data || [];
+
+        setFavoriteIds(
+          favorites.map((favorite: any) =>
+            String(favorite.equipmentId || favorite.equipment?._id),
+          ),
+        );
+      } catch (error) {
+        console.error("Failed to load favorites:", error);
+      }
+    };
+
+    loadFavorites();
+  }, []);
 
   // Read search query from homepage URL
   useEffect(() => {
@@ -182,13 +211,73 @@ export default function EquipmentPage() {
     setCurrentPage(1);
   };
 
-  // Toggle favorite icon
-  const handleFavorite = (id: string) => {
-    setFavoriteIds((previous) =>
-      previous.includes(id)
-        ? previous.filter((item) => item !== id)
-        : [...previous, id],
-    );
+  const getAuthHeaders = async () => {
+    try {
+      const { data, error } = await authClient.token();
+
+      if (error || !data?.token) {
+        throw new Error("Authentication required. Please log in again.");
+      }
+
+      return {
+        Authorization: `Bearer ${data.token}`,
+        "Content-Type": "application/json",
+      };
+    } catch (error) {
+      console.error("JWT TOKEN FETCH FAILED:", error);
+      throw error;
+    }
+  };
+  // Toggle favorite with backend API
+  const handleFavorite = async (id: string) => {
+    if (favoriteLoading) return;
+
+    try {
+      setFavoriteLoading(true);
+
+      const headers = await getAuthHeaders();
+
+      const isFavorite = favoriteIds.includes(id);
+
+      const response = await fetch(
+        isFavorite ? `${API_URL}/favorites/${id}` : `${API_URL}/favorites`,
+        {
+          method: isFavorite ? "DELETE" : "POST",
+          headers,
+          ...(isFavorite
+            ? {}
+            : {
+                body: JSON.stringify({
+                  equipmentId: id,
+                }),
+              }),
+        },
+      );
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(result.message || "Unable to update favorites.");
+      }
+
+      setFavoriteIds((previous) =>
+        isFavorite ? previous.filter((item) => item !== id) : [...previous, id],
+      );
+    } catch (error) {
+      if (
+        error instanceof Error &&
+        error.message.toLowerCase().includes("authentication")
+      ) {
+        router.push("/login");
+        return;
+      }
+
+      alert(
+        error instanceof Error ? error.message : "Unable to update favorites.",
+      );
+    } finally {
+      setFavoriteLoading(false);
+    }
   };
 
   // Equipment details
@@ -265,9 +354,9 @@ export default function EquipmentPage() {
 
             <button
               type="submit"
-              className="flex h-12 items-center justify-center gap-2 rounded-lg bg-[#202124] px-8 text-sm font-semibold text-white transition hover:bg-[#383A3D] dark:bg-white dark:text-[#202124] dark:hover:bg-gray-200"
+              className="flex h-12 items-center justify-center gap-2 rounded-xl bg-yellow-400 px-8 text-base font-bold text-black shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-yellow-300 hover:shadow-md active:translate-y-0"
             >
-              <Search size={17} />
+              <Search size={20} />
               Search
             </button>
           </form>

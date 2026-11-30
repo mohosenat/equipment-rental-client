@@ -51,19 +51,17 @@ export default function LoginPage() {
         return;
       }
 
-      // Refresh the Better Auth session
-      const session = await authClient.getSession();
-
-      if (!session.data?.user) {
-        setError("Login successful, but session could not be loaded.");
+      if (!result.data?.user) {
+        setError("Login failed. User information is missing.");
         return;
       }
 
-      // Navigate after the session is available
       window.dispatchEvent(new Event("rentro-auth-change"));
+
       router.replace("/");
       router.refresh();
-    } catch {
+    } catch (error) {
+      console.error("LOGIN ERROR:", error);
       setError("Unable to login. Please try again.");
     } finally {
       setLoading(false);
@@ -77,7 +75,7 @@ export default function LoginPage() {
 
       await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/",
+        callbackURL: `${window.location.origin}/`,
       });
     } catch {
       setError("Google login failed. Please try again.");

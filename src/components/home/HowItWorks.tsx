@@ -31,7 +31,10 @@ export default function HowItWorks() {
   const router = useRouter();
 
   return (
-    <section className="bg-background px-5 py-20 sm:px-8 lg:py-24">
+    <section
+      id="how-it-works"
+      className="scroll-mt-24 bg-background px-5 py-20 sm:px-8 lg:py-24"
+    >
       <div className="mx-auto max-w-7xl">
         <div className="mb-14 text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-yellow-600">

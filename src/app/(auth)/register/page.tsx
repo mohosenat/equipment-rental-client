@@ -31,6 +31,22 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+
+  const handleGoogleRegister = async () => {
+    try {
+      setError("");
+      setGoogleLoading(true);
+
+      await authClient.signIn.social({
+        provider: "google",
+        callbackURL: `${window.location.origin}/`,
+      });
+    } catch {
+      setError("Google registration failed. Please try again.");
+      setGoogleLoading(false);
+    }
+  };
 
   const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -163,6 +179,48 @@ export default function RegisterPage() {
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
               Join RENTRO and discover a smarter way to rent equipment.
             </p>
+          </div>
+
+          {/* Google Sign Up */}
+          <button
+            type="button"
+            onClick={handleGoogleRegister}
+            disabled={googleLoading || loading}
+            className="mt-8 flex w-full items-center justify-center gap-3 rounded-xl border border-border bg-background px-4 py-3 font-medium text-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {googleLoading ? (
+              <Loader2 size={18} className="animate-spin" />
+            ) : (
+              <svg viewBox="0 0 48 48" className="h-5 w-5" aria-hidden="true">
+                <path
+                  fill="#4285F4"
+                  d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.91 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.2C12.43 13.54 17.74 9.5 24 9.5z"
+                  transform="translate(0 4)"
+                />
+                <path
+                  fill="#34A853"
+                  d="M46.98 24.55c0-1.57-.15-3.09-.44-4.55H24v9.02h12.93c-.58 2.96-2.25 5.48-4.71 7.18l7.56 5.86c4.42-4.09 7.2-10.12 7.2-17.51z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M10.54 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.2a24 24 0 0 0 0 21.58l7.98-6.2z"
+                  transform="translate(0 4)"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M24 48c6.48 0 11.93-2.13 15.9-5.94l-7.56-5.86c-2.1 1.41-4.78 2.24-8.34 2.24-6.26 0-11.57-4.04-13.46-9.68l-7.98 6.2C6.51 43.62 14.62 48 24 48z"
+                  transform="translate(0 -4)"
+                />
+              </svg>
+            )}
+            Continue with Google
+          </button>
+
+          {/* Divider */}
+          <div className="my-6 flex items-center gap-4">
+            <div className="h-px flex-1 bg-border" />
+            <span className="text-xs text-muted-foreground">OR</span>
+            <div className="h-px flex-1 bg-border" />
           </div>
 
           {/* Register Form */}
