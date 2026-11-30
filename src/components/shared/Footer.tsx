@@ -66,9 +66,9 @@ const socialLinks = [
   },
 ];
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
+const currentYear = 2026;
 
+const Footer = () => {
   const linkClass =
     "group flex w-fit items-center gap-1.5 text-sm text-[#B7BEC3] transition-colors duration-300 hover:text-[#E8BC45]";
 
